@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPIDEY STUDIO — 3D File & Media Engine</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating Glass Navbar -->
+  <header class="glass-nav">
+    <div class="nav-inner">
+      <a href="#hero" class="logo"><span>SPIDEY</span> STUDIO</a>
+      <nav class="nav-menu">
+        <a href="#workspace">Workspace</a>
+        <a href="#historySection">Recent Files</a>
+        <a href="#featuresSection">Capabilities</a>
+      </nav>
+      <a href="#workspace" class="nav-cta">Launch Engine ↗</a>
+    </div>
+  </header>
+
+  <!-- SECTION 1: CINEMATIC 3D HERO -->
+  <section id="hero" class="hero-stage">
+    <div class="cyber-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🕷️ NEXT-GEN PYTHON + WEB ENGINE</div>
+            <h1>WEB FILE <br><span>SYNDICATE</span></h1>
+
+      <p>Transform, compress, merge, and extract files inside a tactile 3D workspace. Zero clutter, live full-screen previews, and lightning-fast processing.</p>
+      <div class="hero-actions">
+        <a href="#workspace" class="btn-3d red">Start Processing ↓</a>
+        <a href="#featuresSection" class="btn-3d dark">Explore Engine</a>
+      </div>
+    </div>
+
+    <!-- 3D Floating Emblem Card -->
+    <div class="hero-3d-card" id="heroTiltCard">
+      <div class="hud-top"><span>SYS.ONLINE</span><span>v2.0</span></div>
+      <svg viewBox="0 0 200 200" width="150" height="150" class="emblem-svg">
+        <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(226,54,54,0.35)" stroke-width="2" stroke-dasharray="8 6"/>
+        <path d="M100 58 C90 58 84 68 84 80 C84 94 91 106 100 106 C109 106 116 94 116 80 C116 68 110 58 100 58 Z" fill="#E23636"/>
+        <ellipse cx="100" cy="116" rx="18" ry="26" fill="#E23636"/>
+        <path d="M86 85 L52 55 L35 25 M114 85 L148 55 L165 25 M84 95 L42 82 L20 62 M116 95 L158 82 L180 62 M85 108 L45 125 L25 155 M115 108 L155 125 L175 155 M88 122 L62 152 L52 182 M112 122 L138 152 L148 182" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div class="hud-bottom">
+        <strong>16+ CORE TOOLS</strong>
+        <span>IMAGE • PDF • DATA • DEV</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE 3D STUDIO WORKSPACE -->
+  <section id="workspace" class="section-wrap">
+    <div class="section-header">
+      <span class="sec-tag">01 / INTERACTIVE WORKBENCH</span>
+      <h2>Select Category & Tool</h2>
+    </div>
+
+    <!-- 3D Category Dock -->
+    <div class="category-dock">
+      <button class="dock-btn active" onclick="selectCat('image', this)">
+        <span class="dock-icon">🖼️</span>
+        <div><strong>Image Studio</strong><small>7 Pro Image Tools</small></div>
+      </button>
+      <button class="dock-btn" onclick="selectCat('pdf', this)">
+        <span class="dock-icon">📑</span>
+        <div><strong>PDF Studio</strong><small>5 Two-Way PDF Tools</small></div>
+      </button>
+      <button class="dock-btn" onclick="selectCat('util', this)">
+        <span class="dock-icon">⚡</span>
+        <div><strong>Data & ZIP</strong><small>Excel, CSV, Batch ZIP</small></div>
+      </button>
+      <button class="dock-btn" onclick="selectCat('dev', this)">
+        <span class="dock-icon">{ }</span>
+        <div><strong>Dev Suite</strong><small>JSON & Base64</small></div>
+      </button>
+    </div>
+
+    <!-- Interactive Tool Pills -->
+    <div id="toolPills" class="tool-pills"></div>
+
+    <!-- Split Realistic Dropzone & Live Preview Output Stage -->
+    <div class="workbench-grid">
+      <!-- Left: Realistic Drag & Drop Upload + Settings -->
+      <div class="stage-panel">
+        <div class="panel-head">
+          <h3 id="activeToolTitle">1. Format Converter (JPG/PNG/WebP/ICO)</h3>
+          <span id="activeToolBadge" class="mini-badge">IMAGE</span>
+        </div>
+
+        <!-- Realistic Dropzone -->
+        <div id="dropZone" class="drop-zone" onclick="document.getElementById('fileInput').click()">
+          <input type="file" id="fileInput" hidden onchange="handleFileSelect(this.files)" />
+          <div id="dropPrompt" class="drop-prompt">
+            <div class="upload-orb">☁️</div>
+            <strong>Drag & drop your file(s) here</strong>
+            <span>or click anywhere inside this box to browse</span>
+          </div>
+          <!-- Realistic File Preview Card -->
+          <div id="filePreviewBox" class="file-preview hidden">
+            <img id="imgThumb" class="thumb-img hidden" alt="Preview" />
+            <div id="fileIconBadge" class="file-doc-icon">📄</div>
+            <div class="file-meta">
+              <strong id="selectedFileName">filename.jpg</strong>
+              <span id="selectedFileSize">240 KB</span>
+            </div>
+            <button type="button" class="clear-file" onclick="clearFile(event)">✕</button>
+          </div>
+        </div>
+
+        <!-- Tool Specific Controls -->
+        <div id="toolControls" class="controls-area"></div>
+
+        <button id="runActionBtn" class="btn-3d red full-btn" onclick="runCurrentTool()">
+          ⚡ Execute & Preview Output
+        </button>
+      </div>
+
+      <!-- Right: Live Preview & Download Deck -->
+      <div class="stage-panel output-panel">
+        <div class="panel-head">
+          <h3>Live Output Preview</h3>
+          <span id="statusTag" class="mini-badge green">READY</span>
+        </div>
+
+        <div id="outputStage" class="output-stage">
+          <div id="emptyOutIcon" class="pulse-ring">🕸️</div>
+          <strong id="outHeading">Awaiting Input File</strong>
+          <p id="outSubtext">Drop a file on the left and click Execute to preview your result here before downloading.</p>
+
+          <!-- Live Image Preview -->
+          <img id="resultImagePreview" class="hidden" alt="Processed Preview" style="max-width:100%; max-height:260px; border-radius:12px; margin-top:14px; border:1px solid rgba(255,255,255,0.15); object-fit:contain;" />
+
+          <!-- Live PDF Preview -->
+          <iframe id="resultPdfPreview" class="hidden" style="width:100%; height:270px; border-radius:12px; margin-top:14px; border:1px solid rgba(255,255,255,0.15); background:#fff;"></iframe>
+
+          <!-- Live Text / JSON / Base64 Preview -->
+          <textarea id="textOutputBox" class="studio-textarea hidden" rows="8" readonly style="margin-top:14px;"></textarea>
+
+          <!-- Action Buttons Row (Full Screen + Download) -->
+          <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:16px;">
+            <button type="button" id="fullPreviewBtn" class="btn-3d dark hidden" onclick="openFullPreview()">⛶ Full Screen Preview</button>
+            <a id="downloadBtn" class="btn-3d green-btn hidden" style="margin-top:0;">↓ Download File</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: RECENT SESSION HISTORY -->
+  <section id="historySection" class="section-wrap">
+    <div class="section-header">
+      <span class="sec-tag">02 / SESSION VAULT</span>
+      <h2>Recent Processed Files</h2>
+    </div>
+    <div id="historyGrid" class="history-grid">
+      <div class="empty-history">No files processed yet in this session. Try any tool above!</div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 3D FEATURE CARDS -->
+  <section id="featuresSection" class="section-wrap">
+    <div class="section-header">
+      <span class="sec-tag">03 / ARCHITECTURE</span>
+      <h2>Built for Speed & Precision</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-num">01</div>
+        <h3>Binary-Search KB/MB Precision</h3>
+        <p>Automatically calculates exact compression ratios to hit your target KB or MB without ruining image clarity.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-num">02</div>
+        <h3>Full-Screen Output Inspector</h3>
+        <p>Inspect processed photos, collages, filters, and multi-page PDFs in full screen before downloading to your device.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-num">03</div>
+        <h3>Unified Multi-Engine</h3>
+        <p>Combines Python Pillow, PyMuPDF, PyPDF, and Pandas into one fast, responsive Spider-Verse interface.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <strong>SPIDEY STUDIO</strong> • Custom 3D Interactive Workspace • Powered by Python & Flask
+  </footer>
+
+  <!-- FULL SCREEN PREVIEW MODAL -->
+  <div id="fullModal" class="hidden" style="position:fixed; inset:0; background:rgba(5,5,8,0.96); z-index:9999; display:flex; flex-direction:column; padding:20px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; max-width:1200px; width:100%; margin:0 auto 14px;">
+      <strong id="fullModalTitle" style="font-size:16px; color:#fff;">Full Screen Preview</strong>
+      <div style="display:flex; gap:10px;">
+        <a id="fullModalDownload" class="btn-3d green-btn" style="margin-top:0; padding:8px 18px;">↓ Download</a>
+        <button type="button" onclick="closeFullPreview()" class="btn-3d red" style="padding:8px 18px;">✕ Close</button>
+      </div>
+    </div>
+    <div style="flex:1; max-width:1200px; width:100%; margin:0 auto; display:flex; align-items:center; justify-content:center; overflow:auto; background:#0d1018; border-radius:16px; border:1px solid rgba(255,255,255,0.15); padding:12px;">
+      <img id="fullImgView" class="hidden" style="max-width:100%; max-height:82vh; object-fit:contain; border-radius:8px;" />
+      <iframe id="fullPdfView" class="hidden" style="width:100%; height:82vh; border:none; border-radius:8px; background:#fff;"></iframe>
+      <textarea id="fullTextView" class="studio-textarea hidden" style="width:100%; height:80vh; margin:0;" readonly></textarea>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

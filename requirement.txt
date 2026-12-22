@@ -1,0 +1,11 @@
+flask
+gunicorn
+pillow
+pypdf
+pymupdf
+python-docx
+python-pptx
+pdf2docx
+reportlab
+pandas
+openpyxl
