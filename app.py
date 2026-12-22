@@ -286,19 +286,16 @@ def pdf_to_images():
 @app.route('/api/pdf/to-word', methods=['POST'])
 def pdf_to_word():
     file = request.files['file']
-    with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp_pdf:
-        file.save(tmp_pdf.name)
-        pdf_path = tmp_pdf.name
-    docx_path = pdf_path.replace(".pdf", ".docx")
-    cv = Converter(pdf_path)
-    cv.convert(docx_path)
-    cv.close()
-    with open(docx_path, "rb") as f:
-        data = io.BytesIO(f.read())
-    os.remove(pdf_path)
-    os.remove(docx_path)
-    data.seek(0)
-    return send_file(data, as_attachment=True, download_name="spidey_converted.docx")
+    pdf_doc = fitz.open(stream=file.read(), filetype="pdf")
+    word_doc = Document()
+    for i, page in enumerate(pdf_doc, start=1):
+        word_doc.add_heading(f"Page {i}", level=2)
+        word_doc.add_paragraph(page.get_text("text"))
+    buf = io.BytesIO()
+    word_doc.save(buf)
+    buf.seek(0)
+    return send_file(buf, as_attachment=True, download_name="spidey_converted.docx")
+
 
 # 2B. Word (.docx) to PDF
 @app.route('/api/pdf/from-word', methods=['POST'])
