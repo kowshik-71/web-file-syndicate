@@ -10,7 +10,6 @@ import fitz  # PyMuPDF
 from docx import Document
 from pptx import Presentation
 from pptx.util import Inches
-from pdf2docx import Converter
 from reportlab.pdfgen import canvas as rl_canvas
 from reportlab.lib.pagesizes import letter
 import tempfile
